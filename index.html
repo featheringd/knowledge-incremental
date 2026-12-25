@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>증분형 게임 · 버튼 배치</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:clamp(10px,3vw,44px);font:16px sans-serif}
+main{max-width:1140px;margin:auto}
+
+button{font:inherit;min-height:44px;cursor:pointer}
+button:disabled{cursor:default;color:inherit;background:white;border:1px solid}
+
+nav{display:flex;gap:6px;margin-bottom:16px}
+nav button{width:120px}
+
+[hidden]{display:none!important}
+
+header,.columns,.stack,.pair,.levels,.save{
+    display:grid;
+    gap:12px
+}
+
+header{
+    grid-template-columns:1fr 22%;
+    gap:32px;
+    margin-bottom:24px
+}
+
+header button{min-height:66px}
+output,section,.save{border:1px solid #aaa}
+
+.columns{grid-template-columns:1fr 2fr 1fr}
+section,.save{padding:16px}
+.stack{align-content:start}
+.pair{grid-template-columns:repeat(2,1fr)}
+.levels{grid-template-columns:2fr 1fr;gap:8px}
+.levels button{min-height:48px}
+
+#manual{min-height:180px}
+
+aside{
+    display:grid;
+    gap:28px;
+    align-content:start
+}
+
+.save{
+    max-width:560px;
+    margin:48px auto;
+    gap:16px
+}
+
+#reset{
+    margin-top:64px;
+    justify-self:end;
+    width:45%
+}
+
+@media(max-width:760px){
+    .columns{grid-template-columns:1fr 1fr}
+    section,.save{padding:10px}
+
+    header{
+        grid-template-columns:1fr 30%;
+        gap:12px;
+        margin-bottom:12px
+    }
+
+    aside{
+        grid-column:1/-1;
+        grid-template-columns:1fr 1fr;
+        gap:12px
+    }
+
+    #manual{min-height:100px}
+    #buildings{grid-column:1/-1}
+
+    #upgrades{
+        grid-column:1/-1;
+        grid-template-columns:1fr 1fr
+    }
+
+    .save{margin-top:16px}
+}
+</style>
+
+<main>
+    <nav aria-label="화면 선택">
+        <button aria-controls="game" disabled>메인</button>
+        <button aria-controls="storage">저장</button>
+    </nav>
+
+    <div id="game">
+        <header>
+            <output aria-label="재화와 초당 생산량"></output>
+            <button id="prestige">버튼1</button>
+        </header>
+
+        <div class="columns">
+            <aside>
+                <section class="stack" aria-label="직접 생산">
+                    <button id="manual">버튼2</button>
+                </section>
+
+                <section class="stack" aria-label="일괄 구매와 자동화">
+                    <button>버튼3</button>
+                    <button>버튼4</button>
+                </section>
+            </aside>
+
+            <section class="levels" id="buildings"
+                     aria-label="건물별 구매와 최대 구매">
+
+                <button>버튼5</button>
+                <button>버튼6</button>
+
+                <button>버튼7</button>
+                <button>버튼8</button>
+
+                <button>버튼9</button>
+                <button>버튼10</button>
+
+                <button>버튼11</button>
+                <button>버튼12</button>
+
+                <button>버튼13</button>
+                <button>버튼14</button>
+
+                <button>버튼15</button>
+                <button>버튼16</button>
+
+                <button>버튼17</button>
+                <button>버튼18</button>
+
+                <button>버튼19</button>
+                <button>버튼20</button>
+            </section>
+
+            <section class="stack" id="upgrades" aria-label="강화">
+                <button>버튼21</button>
+                <button>버튼22</button>
+                <button>버튼23</button>
+                <button>버튼24</button>
+                <button>버튼25</button>
+                <button>버튼26</button>
+            </section>
+        </div>
+    </div>
+
+    <div class="save" id="storage" hidden>
+        <button>버튼27</button>
+
+        <div class="pair">
+            <button>버튼28</button>
+            <button>버튼29</button>
+        </div>
+
+        <button>버튼30</button>
+        <button id="reset">버튼31</button>
+    </div>
+</main>
+
+<script>
+const tabs = document.querySelectorAll('nav button');
+
+for (const tab of tabs) {
+    tab.onclick = () => {
+        for (const item of tabs) {
+            item.disabled = item === tab;
+
+            document.getElementById(
+                item.getAttribute('aria-controls')
+            ).hidden = item !== tab;
+        }
+    };
+}
+</script>
+</html>
